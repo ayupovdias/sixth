@@ -1,0 +1,8 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout/main.html">
+<title layout:fragment="titleName" th:text="${id}+' was not found'"></title>
+<main layout:fragment="mainContent">
+    <p th:text="${id}+' was not found'" class="text-center fs-1 fw-bold"></p>
+</main>
+</html>

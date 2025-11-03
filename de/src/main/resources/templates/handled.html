@@ -1,0 +1,28 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout/main.html">
+<title layout:fragment="titleName">
+    Handled Applications
+</title>
+<main layout:fragment="mainContent" class="row">
+    <div th:if="${handledApps.size()==0}" class="fs-1 text-center">No data</div>
+    <div th:unless="${handledApps.size()==0}" class="col-lg-6 mt-3" th:each="handledApp :${handledApps}">
+        <div class="border border-1">
+            <p class="fw-bold ms-2 fs-4">
+                <span th:text="'Application from '+${handledApp.userName}"></span>
+            </p>
+            <p class="text-secondary m-2">
+                <span>Course:</span>
+                <span th:text="${handledApp.courseName}" class="fw-bold"></span>
+            </p>
+            <p class="m-2">
+                <span th:text="${handledApp.comment}"></span>
+            </p>
+            <p class="m-2">
+                <span class="fw-bold" th:text="'Phone: '+${handledApp.phone}"></span>
+                <a th:href="@{'/detail/'+${handledApp.id}}" class="text-primary ms-4 text-decoration-none">Detail</a>
+            </p>
+        </div>
+    </div>
+</main>
+</html>

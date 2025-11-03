@@ -1,0 +1,51 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout/main.html">
+<title layout:fragment="titleName">
+    Detail
+</title>
+<main layout:fragment="mainContent">
+    <p th:if="${app.handled}" class="text-success text-center">
+        Handled application
+    </p>
+    <p th:unless="${app.handled}" class="text-danger text-center">
+        ***New unhandled application***
+    </p>
+    <div class="w-50 mx-auto">
+    <form class="d-inline mt-2 row" th:action="@{/handle}" method="post">
+            <div class="row">
+                <input type="hidden" name="id" th:value="${app.id}">
+            <label class="form-label">Username:
+                <input class="form-control" placeholder="Username:" name="username" required
+                       th:value="${app.userName}">
+            </label>
+            <label class="form-label">Course:
+                <select class="form-select" name="course">
+                    <option disabled>Choose the course</option>
+                    <option th:selected="${app.courseName=='Java Standard Edition'}">Java Standard Edition</option>
+                    <option th:selected="${app.courseName=='Web Technologies'}">Web Technologies</option>
+                    <option th:selected="${app.courseName=='Python'}">Python</option>
+                    <option th:selected="${app.courseName=='Java Pro'}">Java Pro</option>
+                    <option th:selected="${app.courseName=='UX/UI Design'}">UX/UI Design</option>
+                    <option th:selected="${app.courseName=='Django Framework'}">Django Framework</option>
+                </select>
+            </label>
+            <label class="form-label">Phone:
+                <input class="form-control" placeholder="+7(7__)_______" name="phone" required
+                       th:value="${app.phone}">
+            </label>
+            <label class="form-label">Comment:
+                <textarea class="form-control" rows="10" placeholder="Commentary:" name="comment" required
+                          th:text="${app.comment}"></textarea>
+            </label>
+            </div>
+            <button th:if="${!app.handled}" class="btn btn-success w-25" type="submit">Handled this application</button>
+
+    </form>
+    <form class="d-inline ms-3" th:action="@{/delete}" method="post">
+        <input name="id" type="hidden" th:value="${app.id}">
+        <button type="submit" class="btn btn-danger">Delete an application</button>
+    </form>
+    </div>
+</main>
+</html>
